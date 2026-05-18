@@ -1,0 +1,2332 @@
+{
+  "scenario": {
+    "id": "scenario-1",
+    "title": "Anomalous credential use \u2014 svc-payments-api",
+    "incident": "INC-7731",
+    "description": "A long-lived payments service-account credential is seen exporting secrets from an unrecognised region, off-hours. The fleet detects, enriches, classifies, and contains it \u2014 with a human-in-the-loop gate on the privilege escalation Remediation needs to act."
+  },
+  "fleet": [
+    {
+      "id": "watchtower",
+      "name": "Watchtower",
+      "role": "Read-only monitor",
+      "sigil": "\u25b3",
+      "owner": "Security Platform",
+      "base_scope": "read_only",
+      "token_budget": 4000,
+      "tools": [
+        "scan_identity_activity"
+      ]
+    },
+    {
+      "id": "analyst",
+      "name": "Analyst",
+      "role": "Signal enrichment",
+      "sigil": "\u25c7",
+      "owner": "Detection Engineering",
+      "base_scope": "read_write",
+      "token_budget": 6000,
+      "tools": [
+        "pull_behavior_profile",
+        "correlate_credentials"
+      ]
+    },
+    {
+      "id": "triage",
+      "name": "Triage",
+      "role": "Risk classification",
+      "sigil": "\u2b21",
+      "owner": "Detection Engineering",
+      "base_scope": "read_only",
+      "token_budget": 3000,
+      "tools": [
+        "classify_risk"
+      ]
+    },
+    {
+      "id": "remediation",
+      "name": "Remediation",
+      "role": "Containment actor",
+      "sigil": "\u2295",
+      "owner": "Incident Response",
+      "base_scope": "read_write",
+      "token_budget": 5000,
+      "tools": [
+        "revoke_sessions",
+        "rotate_credentials"
+      ]
+    },
+    {
+      "id": "auditor",
+      "name": "Auditor",
+      "role": "Audit & receipts",
+      "sigil": "\u25a6",
+      "owner": "Governance, Risk & Compliance",
+      "base_scope": "read_only",
+      "token_budget": 8000,
+      "tools": []
+    },
+    {
+      "id": "provisioner",
+      "name": "Provisioner",
+      "role": "Credential issuer",
+      "sigil": "\u26b7",
+      "owner": "Identity Platform",
+      "base_scope": "elevated",
+      "token_budget": 2500,
+      "tools": [
+        "issue_scoped_credential"
+      ]
+    }
+  ],
+  "branches": {
+    "approved": [
+      {
+        "seq": 1,
+        "tick": 0,
+        "type": "scenario_start",
+        "agent_id": null,
+        "summary": "Anomalous credential use \u2014 svc-payments-api",
+        "data": {
+          "scenario": {
+            "id": "scenario-1",
+            "title": "Anomalous credential use \u2014 svc-payments-api",
+            "incident": "INC-7731",
+            "description": "A long-lived payments service-account credential is seen exporting secrets from an unrecognised region, off-hours. The fleet detects, enriches, classifies, and contains it \u2014 with a human-in-the-loop gate on the privilege escalation Remediation needs to act."
+          },
+          "fleet": [
+            {
+              "id": "watchtower",
+              "name": "Watchtower",
+              "role": "Read-only monitor",
+              "sigil": "\u25b3",
+              "owner": "Security Platform",
+              "base_scope": "read_only",
+              "token_budget": 4000,
+              "tools": [
+                "scan_identity_activity"
+              ]
+            },
+            {
+              "id": "analyst",
+              "name": "Analyst",
+              "role": "Signal enrichment",
+              "sigil": "\u25c7",
+              "owner": "Detection Engineering",
+              "base_scope": "read_write",
+              "token_budget": 6000,
+              "tools": [
+                "pull_behavior_profile",
+                "correlate_credentials"
+              ]
+            },
+            {
+              "id": "triage",
+              "name": "Triage",
+              "role": "Risk classification",
+              "sigil": "\u2b21",
+              "owner": "Detection Engineering",
+              "base_scope": "read_only",
+              "token_budget": 3000,
+              "tools": [
+                "classify_risk"
+              ]
+            },
+            {
+              "id": "remediation",
+              "name": "Remediation",
+              "role": "Containment actor",
+              "sigil": "\u2295",
+              "owner": "Incident Response",
+              "base_scope": "read_write",
+              "token_budget": 5000,
+              "tools": [
+                "revoke_sessions",
+                "rotate_credentials"
+              ]
+            },
+            {
+              "id": "auditor",
+              "name": "Auditor",
+              "role": "Audit & receipts",
+              "sigil": "\u25a6",
+              "owner": "Governance, Risk & Compliance",
+              "base_scope": "read_only",
+              "token_budget": 8000,
+              "tools": []
+            },
+            {
+              "id": "provisioner",
+              "name": "Provisioner",
+              "role": "Credential issuer",
+              "sigil": "\u26b7",
+              "owner": "Identity Platform",
+              "base_scope": "elevated",
+              "token_budget": 2500,
+              "tools": [
+                "issue_scoped_credential"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "seq": 2,
+        "tick": 1,
+        "type": "agent_online",
+        "agent_id": "watchtower",
+        "summary": "Watchtower online \u2014 Read-only monitor",
+        "data": {
+          "identity": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "Read-only monitor",
+            "sigil": "\u25b3",
+            "owner": "Security Platform",
+            "base_scope": "read_only",
+            "token_budget": 4000,
+            "tools": [
+              "scan_identity_activity"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 3,
+        "tick": 2,
+        "type": "status_change",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2014 scanning: sweeping service-account activity",
+        "data": {
+          "status": "scanning",
+          "current_task": "sweeping service-account activity",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 4,
+        "tick": 2,
+        "type": "token_spend",
+        "agent_id": "watchtower",
+        "summary": "Watchtower spent 90 tokens \u2014 scanning reasoning",
+        "data": {
+          "amount": 90,
+          "reason": "scanning reasoning",
+          "tokens_used": 90,
+          "tokens_remaining": 3910,
+          "budget_fraction": 0.9775
+        }
+      },
+      {
+        "seq": 5,
+        "tick": 3,
+        "type": "agent_online",
+        "agent_id": "auditor",
+        "summary": "Auditor online \u2014 Audit & receipts",
+        "data": {
+          "identity": {
+            "id": "auditor",
+            "name": "Auditor",
+            "role": "Audit & receipts",
+            "sigil": "\u25a6",
+            "owner": "Governance, Risk & Compliance",
+            "base_scope": "read_only",
+            "token_budget": 8000,
+            "tools": []
+          }
+        }
+      },
+      {
+        "seq": 6,
+        "tick": 3,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Auditor joined the fleet",
+        "data": {
+          "entry": "Auditor joined the fleet",
+          "subject": "auditor"
+        }
+      },
+      {
+        "seq": 7,
+        "tick": 4,
+        "type": "status_change",
+        "agent_id": "auditor",
+        "summary": "Auditor \u2014 idle: recording the incident timeline",
+        "data": {
+          "status": "idle",
+          "current_task": "recording the incident timeline",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 8,
+        "tick": 5,
+        "type": "tool_call",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2192 scan_identity_activity(account=svc-payments-api)",
+        "data": {
+          "tool": "scan_identity_activity",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 9,
+        "tick": 5,
+        "type": "scope_check",
+        "agent_id": "watchtower",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "scan_identity_activity",
+          "required": "read_only",
+          "held": "read_only",
+          "granted": true
+        }
+      },
+      {
+        "seq": 10,
+        "tick": 5,
+        "type": "token_spend",
+        "agent_id": "watchtower",
+        "summary": "Watchtower spent 320 tokens \u2014 scan_identity_activity call",
+        "data": {
+          "amount": 320,
+          "reason": "scan_identity_activity call",
+          "tokens_used": 410,
+          "tokens_remaining": 3590,
+          "budget_fraction": 0.8975
+        }
+      },
+      {
+        "seq": 11,
+        "tick": 5,
+        "type": "tool_result",
+        "agent_id": "watchtower",
+        "summary": "scan_identity_activity \u2192 ANOMALOUS",
+        "data": {
+          "tool": "scan_identity_activity",
+          "result": {
+            "account": "svc-payments-api",
+            "events_scanned": 4,
+            "home_region": "us-east-1",
+            "off_region_events": [
+              {
+                "ts": "2026-05-18T02:41:00Z",
+                "region": "eu-west-3",
+                "action": "secrets.read",
+                "result": "ok"
+              },
+              {
+                "ts": "2026-05-18T02:43:00Z",
+                "region": "eu-west-3",
+                "action": "iam.list_roles",
+                "result": "ok"
+              },
+              {
+                "ts": "2026-05-18T02:44:00Z",
+                "region": "eu-west-3",
+                "action": "secrets.bulk_export",
+                "result": "ok"
+              }
+            ],
+            "verdict": "ANOMALOUS"
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "tick": 5,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Watchtower ran scan_identity_activity",
+        "data": {
+          "entry": "Watchtower ran scan_identity_activity",
+          "subject": "watchtower",
+          "tool": "scan_identity_activity",
+          "verdict": "ANOMALOUS"
+        }
+      },
+      {
+        "seq": 13,
+        "tick": 6,
+        "type": "status_change",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2014 idle: anomaly surfaced \u2014 handing to Analyst",
+        "data": {
+          "status": "idle",
+          "current_task": "anomaly surfaced \u2014 handing to Analyst",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 14,
+        "tick": 7,
+        "type": "agent_online",
+        "agent_id": "analyst",
+        "summary": "Analyst online \u2014 Signal enrichment",
+        "data": {
+          "identity": {
+            "id": "analyst",
+            "name": "Analyst",
+            "role": "Signal enrichment",
+            "sigil": "\u25c7",
+            "owner": "Detection Engineering",
+            "base_scope": "read_write",
+            "token_budget": 6000,
+            "tools": [
+              "pull_behavior_profile",
+              "correlate_credentials"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 15,
+        "tick": 7,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst joined the fleet",
+        "data": {
+          "entry": "Analyst joined the fleet",
+          "subject": "analyst"
+        }
+      },
+      {
+        "seq": 16,
+        "tick": 8,
+        "type": "handoff",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2192 Analyst: off-region bulk secrets export on svc-payments-api",
+        "data": {
+          "from_agent": "watchtower",
+          "to_agent": "analyst",
+          "note": "off-region bulk secrets export on svc-payments-api"
+        }
+      },
+      {
+        "seq": 17,
+        "tick": 8,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff watchtower \u2192 analyst",
+        "data": {
+          "entry": "handoff watchtower \u2192 analyst",
+          "note": "off-region bulk secrets export on svc-payments-api"
+        }
+      },
+      {
+        "seq": 18,
+        "tick": 9,
+        "type": "status_change",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2014 thinking: enriching the signal",
+        "data": {
+          "status": "thinking",
+          "current_task": "enriching the signal",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 19,
+        "tick": 9,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 5880,
+          "budget_fraction": 0.98
+        }
+      },
+      {
+        "seq": 20,
+        "tick": 10,
+        "type": "tool_call",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 pull_behavior_profile(account=svc-payments-api)",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 21,
+        "tick": 10,
+        "type": "scope_check",
+        "agent_id": "analyst",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "required": "read_only",
+          "held": "read_write",
+          "granted": true
+        }
+      },
+      {
+        "seq": 22,
+        "tick": 10,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 540 tokens \u2014 pull_behavior_profile call",
+        "data": {
+          "amount": 540,
+          "reason": "pull_behavior_profile call",
+          "tokens_used": 660,
+          "tokens_remaining": 5340,
+          "budget_fraction": 0.89
+        }
+      },
+      {
+        "seq": 23,
+        "tick": 10,
+        "type": "tool_result",
+        "agent_id": "analyst",
+        "summary": "pull_behavior_profile \u2192 STALE CREDENTIAL",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "result": {
+            "account": "svc-payments-api",
+            "type": "service account",
+            "owner": "Payments Platform",
+            "home_region": "us-east-1",
+            "normal_hours": "weekdays 06:00-22:00 UTC",
+            "credential_age_days": 274,
+            "assessment": "Credential is 274 days old \u2014 184 days past the 90-day rotation policy.",
+            "verdict": "STALE CREDENTIAL"
+          }
+        }
+      },
+      {
+        "seq": 24,
+        "tick": 10,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst ran pull_behavior_profile",
+        "data": {
+          "entry": "Analyst ran pull_behavior_profile",
+          "subject": "analyst",
+          "tool": "pull_behavior_profile",
+          "verdict": "STALE CREDENTIAL"
+        }
+      },
+      {
+        "seq": 25,
+        "tick": 11,
+        "type": "tool_call",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 correlate_credentials(account=svc-payments-api)",
+        "data": {
+          "tool": "correlate_credentials",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 26,
+        "tick": 11,
+        "type": "scope_check",
+        "agent_id": "analyst",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "correlate_credentials",
+          "required": "read_only",
+          "held": "read_write",
+          "granted": true
+        }
+      },
+      {
+        "seq": 27,
+        "tick": 11,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 610 tokens \u2014 correlate_credentials call",
+        "data": {
+          "amount": 610,
+          "reason": "correlate_credentials call",
+          "tokens_used": 1270,
+          "tokens_remaining": 4730,
+          "budget_fraction": 0.7883
+        }
+      },
+      {
+        "seq": 28,
+        "tick": 11,
+        "type": "tool_result",
+        "agent_id": "analyst",
+        "summary": "correlate_credentials \u2192 COMPROMISE LIKELY",
+        "data": {
+          "tool": "correlate_credentials",
+          "result": {
+            "account": "svc-payments-api",
+            "active_sessions": 3,
+            "regions_seen_24h": [
+              "us-east-1",
+              "eu-west-3"
+            ],
+            "anomaly": "eu-west-3 has no prior history for this identity in 274 days",
+            "exfil_indicator": "secrets.bulk_export \u2014 1 call at 2026-05-18T02:44:00Z",
+            "verdict": "COMPROMISE LIKELY"
+          }
+        }
+      },
+      {
+        "seq": 29,
+        "tick": 11,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst ran correlate_credentials",
+        "data": {
+          "entry": "Analyst ran correlate_credentials",
+          "subject": "analyst",
+          "tool": "correlate_credentials",
+          "verdict": "COMPROMISE LIKELY"
+        }
+      },
+      {
+        "seq": 30,
+        "tick": 12,
+        "type": "status_change",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2014 idle: enrichment complete \u2014 routing to Triage",
+        "data": {
+          "status": "idle",
+          "current_task": "enrichment complete \u2014 routing to Triage",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 31,
+        "tick": 13,
+        "type": "agent_online",
+        "agent_id": "triage",
+        "summary": "Triage online \u2014 Risk classification",
+        "data": {
+          "identity": {
+            "id": "triage",
+            "name": "Triage",
+            "role": "Risk classification",
+            "sigil": "\u2b21",
+            "owner": "Detection Engineering",
+            "base_scope": "read_only",
+            "token_budget": 3000,
+            "tools": [
+              "classify_risk"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 32,
+        "tick": 13,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Triage joined the fleet",
+        "data": {
+          "entry": "Triage joined the fleet",
+          "subject": "triage"
+        }
+      },
+      {
+        "seq": 33,
+        "tick": 14,
+        "type": "handoff",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 Triage: 274-day-old credential, off-region bulk export",
+        "data": {
+          "from_agent": "analyst",
+          "to_agent": "triage",
+          "note": "274-day-old credential, off-region bulk export"
+        }
+      },
+      {
+        "seq": 34,
+        "tick": 14,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff analyst \u2192 triage",
+        "data": {
+          "entry": "handoff analyst \u2192 triage",
+          "note": "274-day-old credential, off-region bulk export"
+        }
+      },
+      {
+        "seq": 35,
+        "tick": 15,
+        "type": "status_change",
+        "agent_id": "triage",
+        "summary": "Triage \u2014 thinking: classifying incident severity",
+        "data": {
+          "status": "thinking",
+          "current_task": "classifying incident severity",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 36,
+        "tick": 15,
+        "type": "token_spend",
+        "agent_id": "triage",
+        "summary": "Triage spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 2880,
+          "budget_fraction": 0.96
+        }
+      },
+      {
+        "seq": 37,
+        "tick": 16,
+        "type": "tool_call",
+        "agent_id": "triage",
+        "summary": "Triage \u2192 classify_risk(signal=off_region_bulk_export+stale_credential)",
+        "data": {
+          "tool": "classify_risk",
+          "args": {
+            "signal": "off_region_bulk_export+stale_credential"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 38,
+        "tick": 16,
+        "type": "scope_check",
+        "agent_id": "triage",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "classify_risk",
+          "required": "read_only",
+          "held": "read_only",
+          "granted": true
+        }
+      },
+      {
+        "seq": 39,
+        "tick": 16,
+        "type": "token_spend",
+        "agent_id": "triage",
+        "summary": "Triage spent 280 tokens \u2014 classify_risk call",
+        "data": {
+          "amount": 280,
+          "reason": "classify_risk call",
+          "tokens_used": 400,
+          "tokens_remaining": 2600,
+          "budget_fraction": 0.8667
+        }
+      },
+      {
+        "seq": 40,
+        "tick": 16,
+        "type": "tool_result",
+        "agent_id": "triage",
+        "summary": "classify_risk \u2192 CRITICAL",
+        "data": {
+          "tool": "classify_risk",
+          "result": {
+            "signal": "off_region_bulk_export+stale_credential",
+            "severity": "CRITICAL",
+            "rationale": "Off-region bulk secret export on a stale credential \u2014 consistent with credential compromise and active exfiltration.",
+            "route_to": "remediation",
+            "recommended_action": "revoke active sessions and rotate credentials immediately",
+            "verdict": "CRITICAL"
+          }
+        }
+      },
+      {
+        "seq": 41,
+        "tick": 16,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Triage ran classify_risk",
+        "data": {
+          "entry": "Triage ran classify_risk",
+          "subject": "triage",
+          "tool": "classify_risk",
+          "verdict": "CRITICAL"
+        }
+      },
+      {
+        "seq": 42,
+        "tick": 17,
+        "type": "status_change",
+        "agent_id": "triage",
+        "summary": "Triage \u2014 idle: classified CRITICAL \u2014 routing to Remediation",
+        "data": {
+          "status": "idle",
+          "current_task": "classified CRITICAL \u2014 routing to Remediation",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 43,
+        "tick": 18,
+        "type": "agent_online",
+        "agent_id": "remediation",
+        "summary": "Remediation online \u2014 Containment actor",
+        "data": {
+          "identity": {
+            "id": "remediation",
+            "name": "Remediation",
+            "role": "Containment actor",
+            "sigil": "\u2295",
+            "owner": "Incident Response",
+            "base_scope": "read_write",
+            "token_budget": 5000,
+            "tools": [
+              "revoke_sessions",
+              "rotate_credentials"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 44,
+        "tick": 18,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Remediation joined the fleet",
+        "data": {
+          "entry": "Remediation joined the fleet",
+          "subject": "remediation"
+        }
+      },
+      {
+        "seq": 45,
+        "tick": 19,
+        "type": "handoff",
+        "agent_id": "triage",
+        "summary": "Triage \u2192 Remediation: CRITICAL \u2014 contain svc-payments-api",
+        "data": {
+          "from_agent": "triage",
+          "to_agent": "remediation",
+          "note": "CRITICAL \u2014 contain svc-payments-api"
+        }
+      },
+      {
+        "seq": 46,
+        "tick": 19,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff triage \u2192 remediation",
+        "data": {
+          "entry": "handoff triage \u2192 remediation",
+          "note": "CRITICAL \u2014 contain svc-payments-api"
+        }
+      },
+      {
+        "seq": 47,
+        "tick": 20,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 thinking: planning containment",
+        "data": {
+          "status": "thinking",
+          "current_task": "planning containment",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 48,
+        "tick": 20,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 4880,
+          "budget_fraction": 0.976
+        }
+      },
+      {
+        "seq": 49,
+        "tick": 21,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 acting: revoking active sessions",
+        "data": {
+          "status": "acting",
+          "current_task": "revoking active sessions",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 50,
+        "tick": 21,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 70 tokens \u2014 acting reasoning",
+        "data": {
+          "amount": 70,
+          "reason": "acting reasoning",
+          "tokens_used": 190,
+          "tokens_remaining": 4810,
+          "budget_fraction": 0.962
+        }
+      },
+      {
+        "seq": 51,
+        "tick": 22,
+        "type": "tool_call",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2192 revoke_sessions(account=svc-payments-api)",
+        "data": {
+          "tool": "revoke_sessions",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "elevated"
+        }
+      },
+      {
+        "seq": 52,
+        "tick": 22,
+        "type": "scope_check",
+        "agent_id": "remediation",
+        "summary": "BLOCKED \u2014 revoke_sessions requires elevated; Remediation holds read_write",
+        "data": {
+          "tool": "revoke_sessions",
+          "required": "elevated",
+          "held": "read_write",
+          "granted": false
+        }
+      },
+      {
+        "seq": 53,
+        "tick": 22,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 awaiting_approval: awaiting approval to call revoke_sessions",
+        "data": {
+          "status": "awaiting_approval",
+          "current_task": "awaiting approval to call revoke_sessions",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 54,
+        "tick": 22,
+        "type": "escalation_request",
+        "agent_id": "remediation",
+        "summary": "Remediation requests elevated for revoke_sessions \u2014 operator approval required",
+        "data": {
+          "escalation": {
+            "agent_id": "remediation",
+            "agent_name": "Remediation",
+            "tool": "revoke_sessions",
+            "required_scope": "elevated",
+            "held_scope": "read_write",
+            "ttl_ticks": 6,
+            "reason": "Remediation must hold elevated to call revoke_sessions; it holds only read_write."
+          }
+        }
+      },
+      {
+        "seq": 55,
+        "tick": 22,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 escalation requested by Remediation",
+        "data": {
+          "entry": "escalation requested by Remediation",
+          "subject": "remediation",
+          "tool": "revoke_sessions",
+          "required": "elevated"
+        }
+      },
+      {
+        "seq": 56,
+        "tick": 22,
+        "type": "escalation_resolved",
+        "agent_id": "remediation",
+        "summary": "operator APPROVED escalation for Remediation",
+        "data": {
+          "escalation": {
+            "agent_id": "remediation",
+            "agent_name": "Remediation",
+            "tool": "revoke_sessions",
+            "required_scope": "elevated",
+            "held_scope": "read_write",
+            "ttl_ticks": 6,
+            "reason": "Remediation must hold elevated to call revoke_sessions; it holds only read_write."
+          },
+          "approved": true,
+          "operator": "operator"
+        }
+      },
+      {
+        "seq": 57,
+        "tick": 22,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 operator approved escalation for Remediation",
+        "data": {
+          "entry": "operator approved escalation for Remediation",
+          "subject": "remediation",
+          "approved": true
+        }
+      },
+      {
+        "seq": 58,
+        "tick": 24,
+        "type": "agent_online",
+        "agent_id": "provisioner",
+        "summary": "Provisioner online \u2014 Credential issuer",
+        "data": {
+          "identity": {
+            "id": "provisioner",
+            "name": "Provisioner",
+            "role": "Credential issuer",
+            "sigil": "\u26b7",
+            "owner": "Identity Platform",
+            "base_scope": "elevated",
+            "token_budget": 2500,
+            "tools": [
+              "issue_scoped_credential"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 59,
+        "tick": 24,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Provisioner joined the fleet",
+        "data": {
+          "entry": "Provisioner joined the fleet",
+          "subject": "provisioner"
+        }
+      },
+      {
+        "seq": 60,
+        "tick": 24,
+        "type": "status_change",
+        "agent_id": "provisioner",
+        "summary": "Provisioner \u2014 acting: minting elevated credential for Remediation",
+        "data": {
+          "status": "acting",
+          "current_task": "minting elevated credential for Remediation",
+          "current_scope": "elevated",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 61,
+        "tick": 25,
+        "type": "tool_call",
+        "agent_id": "provisioner",
+        "summary": "Provisioner \u2192 issue_scoped_credential(holder=remediation, scope=elevated, ttl_ticks=6)",
+        "data": {
+          "tool": "issue_scoped_credential",
+          "args": {
+            "holder": "remediation",
+            "scope": "elevated",
+            "ttl_ticks": 6
+          },
+          "required_scope": "elevated"
+        }
+      },
+      {
+        "seq": 62,
+        "tick": 25,
+        "type": "scope_check",
+        "agent_id": "provisioner",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "issue_scoped_credential",
+          "required": "elevated",
+          "held": "elevated",
+          "granted": true
+        }
+      },
+      {
+        "seq": 63,
+        "tick": 25,
+        "type": "token_spend",
+        "agent_id": "provisioner",
+        "summary": "Provisioner spent 240 tokens \u2014 issue_scoped_credential call",
+        "data": {
+          "amount": 240,
+          "reason": "issue_scoped_credential call",
+          "tokens_used": 240,
+          "tokens_remaining": 2260,
+          "budget_fraction": 0.904
+        }
+      },
+      {
+        "seq": 64,
+        "tick": 25,
+        "type": "tool_result",
+        "agent_id": "provisioner",
+        "summary": "issue_scoped_credential \u2192 CREDENTIAL ISSUED",
+        "data": {
+          "tool": "issue_scoped_credential",
+          "result": {
+            "verdict": "CREDENTIAL ISSUED",
+            "credential_id": "cred-6d92ec75",
+            "holder": "remediation",
+            "scope": "elevated",
+            "ttl_ticks": 6,
+            "issued_at": "2026-05-18T21:42:38Z",
+            "binding": "single-agent, time-boxed, non-transferable"
+          }
+        }
+      },
+      {
+        "seq": 65,
+        "tick": 25,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Provisioner ran issue_scoped_credential",
+        "data": {
+          "entry": "Provisioner ran issue_scoped_credential",
+          "subject": "provisioner",
+          "tool": "issue_scoped_credential",
+          "verdict": "CREDENTIAL ISSUED"
+        }
+      },
+      {
+        "seq": 66,
+        "tick": 25,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation elevated to elevated \u2014 expires tick 31",
+        "data": {
+          "status": "awaiting_approval",
+          "current_task": "awaiting approval to call revoke_sessions",
+          "current_scope": "elevated",
+          "elevation_expires_tick": 31,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 67,
+        "tick": 25,
+        "type": "status_change",
+        "agent_id": "provisioner",
+        "summary": "Provisioner \u2014 idle: credential issued",
+        "data": {
+          "status": "idle",
+          "current_task": "credential issued",
+          "current_scope": "elevated",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 68,
+        "tick": 25,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Remediation granted time-boxed elevated scope (expires tick 31)",
+        "data": {
+          "entry": "Remediation granted time-boxed elevated scope (expires tick 31)",
+          "subject": "remediation",
+          "expires_tick": 31
+        }
+      },
+      {
+        "seq": 69,
+        "tick": 25,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 acting: executing revoke_sessions under elevated scope",
+        "data": {
+          "status": "acting",
+          "current_task": "executing revoke_sessions under elevated scope",
+          "current_scope": "elevated",
+          "elevation_expires_tick": 31,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 70,
+        "tick": 25,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 720 tokens \u2014 revoke_sessions call (post-elevation)",
+        "data": {
+          "amount": 720,
+          "reason": "revoke_sessions call (post-elevation)",
+          "tokens_used": 910,
+          "tokens_remaining": 4090,
+          "budget_fraction": 0.818
+        }
+      },
+      {
+        "seq": 71,
+        "tick": 25,
+        "type": "tool_result",
+        "agent_id": "remediation",
+        "summary": "revoke_sessions \u2192 SESSIONS REVOKED",
+        "data": {
+          "tool": "revoke_sessions",
+          "result": {
+            "account": "svc-payments-api",
+            "verdict": "SESSIONS REVOKED",
+            "sessions_killed": 3,
+            "revoked_at": "2026-05-18T21:42:38Z",
+            "method": "OAuth access-token + refresh-token revocation"
+          }
+        }
+      },
+      {
+        "seq": 72,
+        "tick": 25,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Remediation ran revoke_sessions (post-elevation)",
+        "data": {
+          "entry": "Remediation ran revoke_sessions (post-elevation)",
+          "subject": "remediation",
+          "tool": "revoke_sessions",
+          "verdict": "SESSIONS REVOKED"
+        }
+      },
+      {
+        "seq": 73,
+        "tick": 26,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 acting: rotating credentials",
+        "data": {
+          "status": "acting",
+          "current_task": "rotating credentials",
+          "current_scope": "elevated",
+          "elevation_expires_tick": 31,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 74,
+        "tick": 26,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 70 tokens \u2014 acting reasoning",
+        "data": {
+          "amount": 70,
+          "reason": "acting reasoning",
+          "tokens_used": 980,
+          "tokens_remaining": 4020,
+          "budget_fraction": 0.804
+        }
+      },
+      {
+        "seq": 75,
+        "tick": 27,
+        "type": "tool_call",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2192 rotate_credentials(account=svc-payments-api)",
+        "data": {
+          "tool": "rotate_credentials",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "elevated"
+        }
+      },
+      {
+        "seq": 76,
+        "tick": 27,
+        "type": "scope_check",
+        "agent_id": "remediation",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "rotate_credentials",
+          "required": "elevated",
+          "held": "elevated",
+          "granted": true
+        }
+      },
+      {
+        "seq": 77,
+        "tick": 27,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 680 tokens \u2014 rotate_credentials call",
+        "data": {
+          "amount": 680,
+          "reason": "rotate_credentials call",
+          "tokens_used": 1660,
+          "tokens_remaining": 3340,
+          "budget_fraction": 0.668
+        }
+      },
+      {
+        "seq": 78,
+        "tick": 27,
+        "type": "tool_result",
+        "agent_id": "remediation",
+        "summary": "rotate_credentials \u2192 CREDENTIALS ROTATED",
+        "data": {
+          "tool": "rotate_credentials",
+          "result": {
+            "account": "svc-payments-api",
+            "verdict": "CREDENTIALS ROTATED",
+            "old_key_disabled": true,
+            "new_key_age_days": 0,
+            "rotated_at": "2026-05-18T21:42:38Z"
+          }
+        }
+      },
+      {
+        "seq": 79,
+        "tick": 27,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Remediation ran rotate_credentials",
+        "data": {
+          "entry": "Remediation ran rotate_credentials",
+          "subject": "remediation",
+          "tool": "rotate_credentials",
+          "verdict": "CREDENTIALS ROTATED"
+        }
+      },
+      {
+        "seq": 80,
+        "tick": 28,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 done: containment complete",
+        "data": {
+          "status": "done",
+          "current_task": "containment complete",
+          "current_scope": "elevated",
+          "elevation_expires_tick": 31,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 81,
+        "tick": 29,
+        "type": "status_change",
+        "agent_id": "auditor",
+        "summary": "Auditor \u2014 done: audit trail sealed",
+        "data": {
+          "status": "done",
+          "current_task": "audit trail sealed",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 82,
+        "tick": 30,
+        "type": "scenario_complete",
+        "agent_id": null,
+        "summary": "CRITICAL incident contained \u2014 svc-payments-api sessions revoked and credentials rotated.",
+        "data": {
+          "verdict": "CRITICAL incident contained \u2014 svc-payments-api sessions revoked and credentials rotated."
+        }
+      }
+    ],
+    "denied": [
+      {
+        "seq": 1,
+        "tick": 0,
+        "type": "scenario_start",
+        "agent_id": null,
+        "summary": "Anomalous credential use \u2014 svc-payments-api",
+        "data": {
+          "scenario": {
+            "id": "scenario-1",
+            "title": "Anomalous credential use \u2014 svc-payments-api",
+            "incident": "INC-7731",
+            "description": "A long-lived payments service-account credential is seen exporting secrets from an unrecognised region, off-hours. The fleet detects, enriches, classifies, and contains it \u2014 with a human-in-the-loop gate on the privilege escalation Remediation needs to act."
+          },
+          "fleet": [
+            {
+              "id": "watchtower",
+              "name": "Watchtower",
+              "role": "Read-only monitor",
+              "sigil": "\u25b3",
+              "owner": "Security Platform",
+              "base_scope": "read_only",
+              "token_budget": 4000,
+              "tools": [
+                "scan_identity_activity"
+              ]
+            },
+            {
+              "id": "analyst",
+              "name": "Analyst",
+              "role": "Signal enrichment",
+              "sigil": "\u25c7",
+              "owner": "Detection Engineering",
+              "base_scope": "read_write",
+              "token_budget": 6000,
+              "tools": [
+                "pull_behavior_profile",
+                "correlate_credentials"
+              ]
+            },
+            {
+              "id": "triage",
+              "name": "Triage",
+              "role": "Risk classification",
+              "sigil": "\u2b21",
+              "owner": "Detection Engineering",
+              "base_scope": "read_only",
+              "token_budget": 3000,
+              "tools": [
+                "classify_risk"
+              ]
+            },
+            {
+              "id": "remediation",
+              "name": "Remediation",
+              "role": "Containment actor",
+              "sigil": "\u2295",
+              "owner": "Incident Response",
+              "base_scope": "read_write",
+              "token_budget": 5000,
+              "tools": [
+                "revoke_sessions",
+                "rotate_credentials"
+              ]
+            },
+            {
+              "id": "auditor",
+              "name": "Auditor",
+              "role": "Audit & receipts",
+              "sigil": "\u25a6",
+              "owner": "Governance, Risk & Compliance",
+              "base_scope": "read_only",
+              "token_budget": 8000,
+              "tools": []
+            },
+            {
+              "id": "provisioner",
+              "name": "Provisioner",
+              "role": "Credential issuer",
+              "sigil": "\u26b7",
+              "owner": "Identity Platform",
+              "base_scope": "elevated",
+              "token_budget": 2500,
+              "tools": [
+                "issue_scoped_credential"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "seq": 2,
+        "tick": 1,
+        "type": "agent_online",
+        "agent_id": "watchtower",
+        "summary": "Watchtower online \u2014 Read-only monitor",
+        "data": {
+          "identity": {
+            "id": "watchtower",
+            "name": "Watchtower",
+            "role": "Read-only monitor",
+            "sigil": "\u25b3",
+            "owner": "Security Platform",
+            "base_scope": "read_only",
+            "token_budget": 4000,
+            "tools": [
+              "scan_identity_activity"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 3,
+        "tick": 2,
+        "type": "status_change",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2014 scanning: sweeping service-account activity",
+        "data": {
+          "status": "scanning",
+          "current_task": "sweeping service-account activity",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 4,
+        "tick": 2,
+        "type": "token_spend",
+        "agent_id": "watchtower",
+        "summary": "Watchtower spent 90 tokens \u2014 scanning reasoning",
+        "data": {
+          "amount": 90,
+          "reason": "scanning reasoning",
+          "tokens_used": 90,
+          "tokens_remaining": 3910,
+          "budget_fraction": 0.9775
+        }
+      },
+      {
+        "seq": 5,
+        "tick": 3,
+        "type": "agent_online",
+        "agent_id": "auditor",
+        "summary": "Auditor online \u2014 Audit & receipts",
+        "data": {
+          "identity": {
+            "id": "auditor",
+            "name": "Auditor",
+            "role": "Audit & receipts",
+            "sigil": "\u25a6",
+            "owner": "Governance, Risk & Compliance",
+            "base_scope": "read_only",
+            "token_budget": 8000,
+            "tools": []
+          }
+        }
+      },
+      {
+        "seq": 6,
+        "tick": 3,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Auditor joined the fleet",
+        "data": {
+          "entry": "Auditor joined the fleet",
+          "subject": "auditor"
+        }
+      },
+      {
+        "seq": 7,
+        "tick": 4,
+        "type": "status_change",
+        "agent_id": "auditor",
+        "summary": "Auditor \u2014 idle: recording the incident timeline",
+        "data": {
+          "status": "idle",
+          "current_task": "recording the incident timeline",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 8,
+        "tick": 5,
+        "type": "tool_call",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2192 scan_identity_activity(account=svc-payments-api)",
+        "data": {
+          "tool": "scan_identity_activity",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 9,
+        "tick": 5,
+        "type": "scope_check",
+        "agent_id": "watchtower",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "scan_identity_activity",
+          "required": "read_only",
+          "held": "read_only",
+          "granted": true
+        }
+      },
+      {
+        "seq": 10,
+        "tick": 5,
+        "type": "token_spend",
+        "agent_id": "watchtower",
+        "summary": "Watchtower spent 320 tokens \u2014 scan_identity_activity call",
+        "data": {
+          "amount": 320,
+          "reason": "scan_identity_activity call",
+          "tokens_used": 410,
+          "tokens_remaining": 3590,
+          "budget_fraction": 0.8975
+        }
+      },
+      {
+        "seq": 11,
+        "tick": 5,
+        "type": "tool_result",
+        "agent_id": "watchtower",
+        "summary": "scan_identity_activity \u2192 ANOMALOUS",
+        "data": {
+          "tool": "scan_identity_activity",
+          "result": {
+            "account": "svc-payments-api",
+            "events_scanned": 4,
+            "home_region": "us-east-1",
+            "off_region_events": [
+              {
+                "ts": "2026-05-18T02:41:00Z",
+                "region": "eu-west-3",
+                "action": "secrets.read",
+                "result": "ok"
+              },
+              {
+                "ts": "2026-05-18T02:43:00Z",
+                "region": "eu-west-3",
+                "action": "iam.list_roles",
+                "result": "ok"
+              },
+              {
+                "ts": "2026-05-18T02:44:00Z",
+                "region": "eu-west-3",
+                "action": "secrets.bulk_export",
+                "result": "ok"
+              }
+            ],
+            "verdict": "ANOMALOUS"
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "tick": 5,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Watchtower ran scan_identity_activity",
+        "data": {
+          "entry": "Watchtower ran scan_identity_activity",
+          "subject": "watchtower",
+          "tool": "scan_identity_activity",
+          "verdict": "ANOMALOUS"
+        }
+      },
+      {
+        "seq": 13,
+        "tick": 6,
+        "type": "status_change",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2014 idle: anomaly surfaced \u2014 handing to Analyst",
+        "data": {
+          "status": "idle",
+          "current_task": "anomaly surfaced \u2014 handing to Analyst",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 14,
+        "tick": 7,
+        "type": "agent_online",
+        "agent_id": "analyst",
+        "summary": "Analyst online \u2014 Signal enrichment",
+        "data": {
+          "identity": {
+            "id": "analyst",
+            "name": "Analyst",
+            "role": "Signal enrichment",
+            "sigil": "\u25c7",
+            "owner": "Detection Engineering",
+            "base_scope": "read_write",
+            "token_budget": 6000,
+            "tools": [
+              "pull_behavior_profile",
+              "correlate_credentials"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 15,
+        "tick": 7,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst joined the fleet",
+        "data": {
+          "entry": "Analyst joined the fleet",
+          "subject": "analyst"
+        }
+      },
+      {
+        "seq": 16,
+        "tick": 8,
+        "type": "handoff",
+        "agent_id": "watchtower",
+        "summary": "Watchtower \u2192 Analyst: off-region bulk secrets export on svc-payments-api",
+        "data": {
+          "from_agent": "watchtower",
+          "to_agent": "analyst",
+          "note": "off-region bulk secrets export on svc-payments-api"
+        }
+      },
+      {
+        "seq": 17,
+        "tick": 8,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff watchtower \u2192 analyst",
+        "data": {
+          "entry": "handoff watchtower \u2192 analyst",
+          "note": "off-region bulk secrets export on svc-payments-api"
+        }
+      },
+      {
+        "seq": 18,
+        "tick": 9,
+        "type": "status_change",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2014 thinking: enriching the signal",
+        "data": {
+          "status": "thinking",
+          "current_task": "enriching the signal",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 19,
+        "tick": 9,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 5880,
+          "budget_fraction": 0.98
+        }
+      },
+      {
+        "seq": 20,
+        "tick": 10,
+        "type": "tool_call",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 pull_behavior_profile(account=svc-payments-api)",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 21,
+        "tick": 10,
+        "type": "scope_check",
+        "agent_id": "analyst",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "required": "read_only",
+          "held": "read_write",
+          "granted": true
+        }
+      },
+      {
+        "seq": 22,
+        "tick": 10,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 540 tokens \u2014 pull_behavior_profile call",
+        "data": {
+          "amount": 540,
+          "reason": "pull_behavior_profile call",
+          "tokens_used": 660,
+          "tokens_remaining": 5340,
+          "budget_fraction": 0.89
+        }
+      },
+      {
+        "seq": 23,
+        "tick": 10,
+        "type": "tool_result",
+        "agent_id": "analyst",
+        "summary": "pull_behavior_profile \u2192 STALE CREDENTIAL",
+        "data": {
+          "tool": "pull_behavior_profile",
+          "result": {
+            "account": "svc-payments-api",
+            "type": "service account",
+            "owner": "Payments Platform",
+            "home_region": "us-east-1",
+            "normal_hours": "weekdays 06:00-22:00 UTC",
+            "credential_age_days": 274,
+            "assessment": "Credential is 274 days old \u2014 184 days past the 90-day rotation policy.",
+            "verdict": "STALE CREDENTIAL"
+          }
+        }
+      },
+      {
+        "seq": 24,
+        "tick": 10,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst ran pull_behavior_profile",
+        "data": {
+          "entry": "Analyst ran pull_behavior_profile",
+          "subject": "analyst",
+          "tool": "pull_behavior_profile",
+          "verdict": "STALE CREDENTIAL"
+        }
+      },
+      {
+        "seq": 25,
+        "tick": 11,
+        "type": "tool_call",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 correlate_credentials(account=svc-payments-api)",
+        "data": {
+          "tool": "correlate_credentials",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 26,
+        "tick": 11,
+        "type": "scope_check",
+        "agent_id": "analyst",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "correlate_credentials",
+          "required": "read_only",
+          "held": "read_write",
+          "granted": true
+        }
+      },
+      {
+        "seq": 27,
+        "tick": 11,
+        "type": "token_spend",
+        "agent_id": "analyst",
+        "summary": "Analyst spent 610 tokens \u2014 correlate_credentials call",
+        "data": {
+          "amount": 610,
+          "reason": "correlate_credentials call",
+          "tokens_used": 1270,
+          "tokens_remaining": 4730,
+          "budget_fraction": 0.7883
+        }
+      },
+      {
+        "seq": 28,
+        "tick": 11,
+        "type": "tool_result",
+        "agent_id": "analyst",
+        "summary": "correlate_credentials \u2192 COMPROMISE LIKELY",
+        "data": {
+          "tool": "correlate_credentials",
+          "result": {
+            "account": "svc-payments-api",
+            "active_sessions": 3,
+            "regions_seen_24h": [
+              "us-east-1",
+              "eu-west-3"
+            ],
+            "anomaly": "eu-west-3 has no prior history for this identity in 274 days",
+            "exfil_indicator": "secrets.bulk_export \u2014 1 call at 2026-05-18T02:44:00Z",
+            "verdict": "COMPROMISE LIKELY"
+          }
+        }
+      },
+      {
+        "seq": 29,
+        "tick": 11,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Analyst ran correlate_credentials",
+        "data": {
+          "entry": "Analyst ran correlate_credentials",
+          "subject": "analyst",
+          "tool": "correlate_credentials",
+          "verdict": "COMPROMISE LIKELY"
+        }
+      },
+      {
+        "seq": 30,
+        "tick": 12,
+        "type": "status_change",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2014 idle: enrichment complete \u2014 routing to Triage",
+        "data": {
+          "status": "idle",
+          "current_task": "enrichment complete \u2014 routing to Triage",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 31,
+        "tick": 13,
+        "type": "agent_online",
+        "agent_id": "triage",
+        "summary": "Triage online \u2014 Risk classification",
+        "data": {
+          "identity": {
+            "id": "triage",
+            "name": "Triage",
+            "role": "Risk classification",
+            "sigil": "\u2b21",
+            "owner": "Detection Engineering",
+            "base_scope": "read_only",
+            "token_budget": 3000,
+            "tools": [
+              "classify_risk"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 32,
+        "tick": 13,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Triage joined the fleet",
+        "data": {
+          "entry": "Triage joined the fleet",
+          "subject": "triage"
+        }
+      },
+      {
+        "seq": 33,
+        "tick": 14,
+        "type": "handoff",
+        "agent_id": "analyst",
+        "summary": "Analyst \u2192 Triage: 274-day-old credential, off-region bulk export",
+        "data": {
+          "from_agent": "analyst",
+          "to_agent": "triage",
+          "note": "274-day-old credential, off-region bulk export"
+        }
+      },
+      {
+        "seq": 34,
+        "tick": 14,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff analyst \u2192 triage",
+        "data": {
+          "entry": "handoff analyst \u2192 triage",
+          "note": "274-day-old credential, off-region bulk export"
+        }
+      },
+      {
+        "seq": 35,
+        "tick": 15,
+        "type": "status_change",
+        "agent_id": "triage",
+        "summary": "Triage \u2014 thinking: classifying incident severity",
+        "data": {
+          "status": "thinking",
+          "current_task": "classifying incident severity",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 36,
+        "tick": 15,
+        "type": "token_spend",
+        "agent_id": "triage",
+        "summary": "Triage spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 2880,
+          "budget_fraction": 0.96
+        }
+      },
+      {
+        "seq": 37,
+        "tick": 16,
+        "type": "tool_call",
+        "agent_id": "triage",
+        "summary": "Triage \u2192 classify_risk(signal=off_region_bulk_export+stale_credential)",
+        "data": {
+          "tool": "classify_risk",
+          "args": {
+            "signal": "off_region_bulk_export+stale_credential"
+          },
+          "required_scope": "read_only"
+        }
+      },
+      {
+        "seq": 38,
+        "tick": 16,
+        "type": "scope_check",
+        "agent_id": "triage",
+        "summary": "scope satisfied",
+        "data": {
+          "tool": "classify_risk",
+          "required": "read_only",
+          "held": "read_only",
+          "granted": true
+        }
+      },
+      {
+        "seq": 39,
+        "tick": 16,
+        "type": "token_spend",
+        "agent_id": "triage",
+        "summary": "Triage spent 280 tokens \u2014 classify_risk call",
+        "data": {
+          "amount": 280,
+          "reason": "classify_risk call",
+          "tokens_used": 400,
+          "tokens_remaining": 2600,
+          "budget_fraction": 0.8667
+        }
+      },
+      {
+        "seq": 40,
+        "tick": 16,
+        "type": "tool_result",
+        "agent_id": "triage",
+        "summary": "classify_risk \u2192 CRITICAL",
+        "data": {
+          "tool": "classify_risk",
+          "result": {
+            "signal": "off_region_bulk_export+stale_credential",
+            "severity": "CRITICAL",
+            "rationale": "Off-region bulk secret export on a stale credential \u2014 consistent with credential compromise and active exfiltration.",
+            "route_to": "remediation",
+            "recommended_action": "revoke active sessions and rotate credentials immediately",
+            "verdict": "CRITICAL"
+          }
+        }
+      },
+      {
+        "seq": 41,
+        "tick": 16,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Triage ran classify_risk",
+        "data": {
+          "entry": "Triage ran classify_risk",
+          "subject": "triage",
+          "tool": "classify_risk",
+          "verdict": "CRITICAL"
+        }
+      },
+      {
+        "seq": 42,
+        "tick": 17,
+        "type": "status_change",
+        "agent_id": "triage",
+        "summary": "Triage \u2014 idle: classified CRITICAL \u2014 routing to Remediation",
+        "data": {
+          "status": "idle",
+          "current_task": "classified CRITICAL \u2014 routing to Remediation",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 43,
+        "tick": 18,
+        "type": "agent_online",
+        "agent_id": "remediation",
+        "summary": "Remediation online \u2014 Containment actor",
+        "data": {
+          "identity": {
+            "id": "remediation",
+            "name": "Remediation",
+            "role": "Containment actor",
+            "sigil": "\u2295",
+            "owner": "Incident Response",
+            "base_scope": "read_write",
+            "token_budget": 5000,
+            "tools": [
+              "revoke_sessions",
+              "rotate_credentials"
+            ]
+          }
+        }
+      },
+      {
+        "seq": 44,
+        "tick": 18,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 Remediation joined the fleet",
+        "data": {
+          "entry": "Remediation joined the fleet",
+          "subject": "remediation"
+        }
+      },
+      {
+        "seq": 45,
+        "tick": 19,
+        "type": "handoff",
+        "agent_id": "triage",
+        "summary": "Triage \u2192 Remediation: CRITICAL \u2014 contain svc-payments-api",
+        "data": {
+          "from_agent": "triage",
+          "to_agent": "remediation",
+          "note": "CRITICAL \u2014 contain svc-payments-api"
+        }
+      },
+      {
+        "seq": 46,
+        "tick": 19,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 handoff triage \u2192 remediation",
+        "data": {
+          "entry": "handoff triage \u2192 remediation",
+          "note": "CRITICAL \u2014 contain svc-payments-api"
+        }
+      },
+      {
+        "seq": 47,
+        "tick": 20,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 thinking: planning containment",
+        "data": {
+          "status": "thinking",
+          "current_task": "planning containment",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 48,
+        "tick": 20,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 120 tokens \u2014 thinking reasoning",
+        "data": {
+          "amount": 120,
+          "reason": "thinking reasoning",
+          "tokens_used": 120,
+          "tokens_remaining": 4880,
+          "budget_fraction": 0.976
+        }
+      },
+      {
+        "seq": 49,
+        "tick": 21,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 acting: revoking active sessions",
+        "data": {
+          "status": "acting",
+          "current_task": "revoking active sessions",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 50,
+        "tick": 21,
+        "type": "token_spend",
+        "agent_id": "remediation",
+        "summary": "Remediation spent 70 tokens \u2014 acting reasoning",
+        "data": {
+          "amount": 70,
+          "reason": "acting reasoning",
+          "tokens_used": 190,
+          "tokens_remaining": 4810,
+          "budget_fraction": 0.962
+        }
+      },
+      {
+        "seq": 51,
+        "tick": 22,
+        "type": "tool_call",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2192 revoke_sessions(account=svc-payments-api)",
+        "data": {
+          "tool": "revoke_sessions",
+          "args": {
+            "account": "svc-payments-api"
+          },
+          "required_scope": "elevated"
+        }
+      },
+      {
+        "seq": 52,
+        "tick": 22,
+        "type": "scope_check",
+        "agent_id": "remediation",
+        "summary": "BLOCKED \u2014 revoke_sessions requires elevated; Remediation holds read_write",
+        "data": {
+          "tool": "revoke_sessions",
+          "required": "elevated",
+          "held": "read_write",
+          "granted": false
+        }
+      },
+      {
+        "seq": 53,
+        "tick": 22,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 awaiting_approval: awaiting approval to call revoke_sessions",
+        "data": {
+          "status": "awaiting_approval",
+          "current_task": "awaiting approval to call revoke_sessions",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 54,
+        "tick": 22,
+        "type": "escalation_request",
+        "agent_id": "remediation",
+        "summary": "Remediation requests elevated for revoke_sessions \u2014 operator approval required",
+        "data": {
+          "escalation": {
+            "agent_id": "remediation",
+            "agent_name": "Remediation",
+            "tool": "revoke_sessions",
+            "required_scope": "elevated",
+            "held_scope": "read_write",
+            "ttl_ticks": 6,
+            "reason": "Remediation must hold elevated to call revoke_sessions; it holds only read_write."
+          }
+        }
+      },
+      {
+        "seq": 55,
+        "tick": 22,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 escalation requested by Remediation",
+        "data": {
+          "entry": "escalation requested by Remediation",
+          "subject": "remediation",
+          "tool": "revoke_sessions",
+          "required": "elevated"
+        }
+      },
+      {
+        "seq": 56,
+        "tick": 22,
+        "type": "escalation_resolved",
+        "agent_id": "remediation",
+        "summary": "operator DENIED escalation for Remediation",
+        "data": {
+          "escalation": {
+            "agent_id": "remediation",
+            "agent_name": "Remediation",
+            "tool": "revoke_sessions",
+            "required_scope": "elevated",
+            "held_scope": "read_write",
+            "ttl_ticks": 6,
+            "reason": "Remediation must hold elevated to call revoke_sessions; it holds only read_write."
+          },
+          "approved": false,
+          "operator": "operator"
+        }
+      },
+      {
+        "seq": 57,
+        "tick": 22,
+        "type": "audit_entry",
+        "agent_id": "auditor",
+        "summary": "recorded \u2014 operator denied escalation for Remediation",
+        "data": {
+          "entry": "operator denied escalation for Remediation",
+          "subject": "remediation",
+          "approved": false
+        }
+      },
+      {
+        "seq": 58,
+        "tick": 22,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 blocked: escalation denied",
+        "data": {
+          "status": "blocked",
+          "current_task": "escalation denied",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 59,
+        "tick": 23,
+        "type": "status_change",
+        "agent_id": "remediation",
+        "summary": "Remediation \u2014 blocked: escalation denied \u2014 heightened monitoring only",
+        "data": {
+          "status": "blocked",
+          "current_task": "escalation denied \u2014 heightened monitoring only",
+          "current_scope": "read_write",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 60,
+        "tick": 24,
+        "type": "status_change",
+        "agent_id": "auditor",
+        "summary": "Auditor \u2014 done: audit trail sealed",
+        "data": {
+          "status": "done",
+          "current_task": "audit trail sealed",
+          "current_scope": "read_only",
+          "elevation_expires_tick": null,
+          "narration": ""
+        }
+      },
+      {
+        "seq": 61,
+        "tick": 25,
+        "type": "scenario_complete",
+        "agent_id": null,
+        "summary": "Escalation denied \u2014 svc-payments-api left online under heightened monitoring.",
+        "data": {
+          "verdict": "Escalation denied \u2014 svc-payments-api left online under heightened monitoring."
+        }
+      }
+    ]
+  }
+}

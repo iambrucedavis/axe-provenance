@@ -5,4 +5,5 @@ venv/
 .env
 node_modules/
 backend/out/
+frontend/dist/
 .DS_Store
